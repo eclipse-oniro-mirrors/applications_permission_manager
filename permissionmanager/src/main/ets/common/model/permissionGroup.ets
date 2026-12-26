@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022 Huawei Device Co., Ltd.
+ * Copyright (c) 2022-2026 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -57,6 +57,7 @@ export const permissionInfos: Map<Permission, PermissionInfo> = new Map([
     [Permission.HOOK_KEY_EVENT, new PermissionInfo(Permission.HOOK_KEY_EVENT, PermissionGroup.HOOK_INPUT_EVENT, 'app.string.enable_description_hook_input_event', $r('app.string.forbidden_description_hook_input_event'))],
     [Permission.HOOK_INPUT_EVENT, new PermissionInfo(Permission.HOOK_INPUT_EVENT, PermissionGroup.HOOK_INPUT_EVENT, 'app.string.enable_description_hook_input_event', $r('app.string.forbidden_description_hook_input_event'))],
     [Permission.INPUT_RECORDING, new PermissionInfo(Permission.INPUT_RECORDING, PermissionGroup.HOOK_INPUT_EVENT, 'app.string.enable_description_hook_input_event', $r('app.string.forbidden_description_hook_input_event'))],
+    [Permission.OPERATE_TEXT_ACROSS_APPLICATION, new PermissionInfo(Permission.OPERATE_TEXT_ACROSS_APPLICATION, PermissionGroup.HOOK_INPUT_EVENT, 'app.string.enable_description_hook_input_event', $r('app.string.forbidden_description_hook_input_event'))],
     [Permission.CONTROL_DEVICE, new PermissionInfo(Permission.CONTROL_DEVICE, PermissionGroup.CONTROL_DEVICE, 'app.string.enable_description_control_device', $r('app.string.forbidden_description_control_device'))]
 ])
 
@@ -87,7 +88,7 @@ export const groups: GroupInfo[] = [
     new GroupInfo(PermissionGroup.CUSTOM_SCREEN_CAPTURE, $r('app.string.group_name_screen_capture'), 'app.string.group_label_screen_capture', $r('app.media.ic_public_screen_capture'), [], '', [Permission.CUSTOM_SCREEN_CAPTURE, Permission.ONSCREEN_AWARENESS, Permission.WINDOW_CAPTURE], [ButtonStatus.DENY, ButtonStatus.ALLOW], true, 'app.string.enable_description_screen_capture', $r('app.string.forbidden_description_screen_capture')),
     new GroupInfo(PermissionGroup.CUSTOM_SCREEN_RECORDING, $r('app.string.group_name_screen_share'), 'app.string.group_label_screen_share', $r('app.media.screen_share'), [], '', [Permission.CUSTOM_SCREEN_RECORDING], [ButtonStatus.DENY, ButtonStatus.ALLOW], true, 'app.string.enable_description_screen_share', $r('app.string.forbidden_description_screen_share')),
     new GroupInfo(PermissionGroup.FLOAT_VIEW, $r('app.string.group_name_float_view'), 'app.string.group_label_float_view', $r('app.media.ic_float'), [], '', [Permission.FLOAT_VIEW], [ButtonStatus.DENY, ButtonStatus.ALLOW], true, 'app.string.enable_description_float_view', $r('app.string.forbidden_description_float_view')),
-    new GroupInfo(PermissionGroup.HOOK_INPUT_EVENT, $r('app.string.group_name_hook_input_event'), 'app.string.group_label_hook_input_event', $r('app.media.ic_public_keyboard'), [], '', [Permission.HOOK_KEY_EVENT, Permission.HOOK_INPUT_EVENT, Permission.INPUT_RECORDING], [ButtonStatus.DENY, ButtonStatus.ALLOW], true, 'app.string.enable_description_hook_input_event', $r('app.string.forbidden_description_hook_input_event')),
+    new GroupInfo(PermissionGroup.HOOK_INPUT_EVENT, $r('app.string.group_name_hook_input_event'), 'app.string.group_label_hook_input_event', $r('app.media.ic_public_keyboard'), [], '', [Permission.HOOK_KEY_EVENT, Permission.HOOK_INPUT_EVENT, Permission.INPUT_RECORDING, Permission.OPERATE_TEXT_ACROSS_APPLICATION], [ButtonStatus.DENY, ButtonStatus.ALLOW], true, 'app.string.enable_description_hook_input_event', $r('app.string.forbidden_description_hook_input_event')),
     new GroupInfo(PermissionGroup.CONTROL_DEVICE, $r('app.string.group_name_control_device'), 'app.string.group_label_control_device', $r('app.media.application_projection'), [], '', [Permission.CONTROL_DEVICE], [ButtonStatus.DENY, ButtonStatus.ALLOW], true, 'app.string.enable_description_control_device', $r('app.string.forbidden_description_control_device'))
 ];
 
@@ -135,6 +136,7 @@ export const userGrantPermissions: Permission[] = [
     Permission.HOOK_KEY_EVENT,
     Permission.HOOK_INPUT_EVENT,
     Permission.INPUT_RECORDING,
+    Permission.OPERATE_TEXT_ACROSS_APPLICATION,
     Permission.CONTROL_DEVICE
 ];
 

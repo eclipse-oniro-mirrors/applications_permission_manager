@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2024 Huawei Device Co., Ltd.
+ * Copyright (c) 2024-2026 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
  * You may obtain a copy of the License at
@@ -54,6 +54,7 @@ export enum Permission {
   HOOK_KEY_EVENT = 'ohos.permission.HOOK_KEY_EVENT',
   HOOK_INPUT_EVENT = 'ohos.permission.HOOK_INPUT_EVENT',
   INPUT_RECORDING = 'ohos.permission.INPUT_RECORDING',
+  OPERATE_TEXT_ACROSS_APPLICATION = 'ohos.permission.OPERATE_TEXT_ACROSS_APPLICATION',
   CONTROL_DEVICE = 'ohos.permission.CONTROL_DEVICE'
 }
 
