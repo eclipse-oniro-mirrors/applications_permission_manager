@@ -58,23 +58,28 @@ struct Transition {
       let group = getPermissionGroup(displayPermission);
       let bundleInfo = await bundleManager.getBundleInfo(bundleName, flag);
       let reqPermissions: Permission[] = getRequestedPermissions(bundleInfo);
-      let matched: Permission[] = reqPermissions.filter((permission: Permission) => permission === displayPermission);
-      if (!matched.length) {
+      if (reqPermissions.indexOf(displayPermission) === -1) {
         Log.error(`Transition target permission is not declared by bundle: ${targetPermission}`);
         this.context.terminateSelf();
         return;
       }
+      let matched: Permission[] = reqPermissions.filter((permission: Permission) =>
+        getPermissionGroup(permission).name === group.name);
       let info: AppInfo = buildAppInfoFromBundleInfo(bundleInfo, matched);
       info.label = await resolveAppLabel(this.context, info);
       info.icon = resolveAppIcon(this.context, info);
       addLocalTag(info);
       let status: number = Constants.PERMISSION_BAN;
       try {
-        let grantStatus = abilityAccessCtrl.createAtManager().verifyAccessTokenSync(
-          info.tokenId, displayPermission as Permissions
-        );
-        status = grantStatus === abilityAccessCtrl.GrantStatus.PERMISSION_GRANTED ?
-          Constants.PERMISSION_ALLOW : Constants.PERMISSION_BAN;
+        let atManager = abilityAccessCtrl.createAtManager();
+        status = Constants.PERMISSION_ALLOW;
+        for (let i = 0; i < matched.length; i++) {
+          let grantStatus = atManager.verifyAccessTokenSync(info.tokenId, matched[i] as Permissions);
+          if (grantStatus !== abilityAccessCtrl.GrantStatus.PERMISSION_GRANTED) {
+            status = Constants.PERMISSION_BAN;
+            break;
+          }
+        }
       } catch (error) {
         Log.error(`Transition verifyAccessToken failed: ${JSON.stringify(error)}`);
       }
